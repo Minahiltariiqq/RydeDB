@@ -4,11 +4,11 @@ A full stack ride hailing management system built with Node.js, Express and MySQ
 
 ## Overview
 
-RydeDB models the core operations of a ride hailing platform — managing users, drivers, passengers, vehicles, rides, payments, promotions, feedback, and support requests — through a clean web interface backed by a relational database. The server automatically creates its own database tables on startup, so setup only requires an empty MySQL database.
+RydeDB models the core operations of a ride hailing platform — managing users, drivers, passengers, vehicles, rides, payments, promotions, feedback and support requests — through a clean web interface backed by a relational database. The server automatically creates its own database tables on startup so setup only requires an empty MySQL database.
 
 ## Features
 
-- User, driver, and passenger management
+- User, driver and passenger management
 - Ride creation and ride history tracking
 - Vehicle and vehicle maintenance tracking
 - Payments and promotions
