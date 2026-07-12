@@ -1,80 +1,36 @@
+# RydeDB
 
+A full stack ride hailing management system built with Node.js, Express and MySQL.
 
-### 1. **Set Up Your Database**
+## Overview
 
-* **open MySQL Server** 
-* **Create the database** 
+RydeDB models the core operations of a ride hailing platform — managing users, drivers, passengers, vehicles, rides, payments, promotions, feedback, and support requests — through a clean web interface backed by a relational database. The server automatically creates its own database tables on startup, so setup only requires an empty MySQL database.
 
-  ```sql
-  CREATE DATABASE dbName;
-  ```
-* **Create all tables** (`user`, `driver`, `passenger`, `vehicle`, `ride`, `feedback`, `vehicle_maintenance`, `ride_history`, `payment`, `Discount`, `support_request`) with the appropriate columns, matching the field names and types expected by your server.
+## Features
 
-  Example for the `user` table:
+- User, driver, and passenger management
+- Ride creation and ride history tracking
+- Vehicle and vehicle maintenance tracking
+- Payments and promotions
+- Feedback and support requests
+- Tables are created automatically on first run
 
-  ```sql
-  CREATE TABLE user (
-    userID VARCHAR(50) PRIMARY KEY,
-    name VARCHAR(100),
-    phoneNo VARCHAR(20),
-    Email VARCHAR(100)
-  );
-  ```
-* Do this for all 11 entities, ensuring **column names and types** match those used in your routes.
+## Tech Stack
 
----
+- Backend: Node.js, Express
+- Database: MySQL (via mysql2)
+- Middleware: body-parser, cors
+- Frontend: HTML, CSS, JavaScript
 
-### 2. **Configure Database Credentials**
+## Getting Started
 
-* In `server.js`, make sure the `db` connection config matches your MySQL setup:
+1. Clone the repo: git clone https://github.com/Minahiltariiqq/RydeDB.git
+2. Install dependencies: npm install
+3. Create a MySQL database named coursedb
+4. Update the database credentials in server.js if needed
+5. Start the server: node server.js
+6. Open http://localhost:3000
 
-  ```js
-  const db = mysql.createConnection({
-    host: '127.0.0.1',  // or your DB host
-    user: 'root',       // your DB user
-    password: '',       // your DB password
-    database: ''        // your db name
-  });
-  ```
+## License
 
----
-
-### 3. **Run Your Node.js Server**
-
-* Make sure you have **Node.js and npm installed**.
-* In your project folder, run:
-
-  ```
-  npm init -y
-  npm install express mysql2 body-parser
-  ```
-* Start the server:
-
-  ```
-  node server.js
-  ```
-* Your server should now be running on `http://localhost:3000`.
-
----
-
-### 4. **Test Your API Endpoints**
-
-* Use your forms or API tools like **Postman** or **curl** to test Add, Update, and Delete requests.
-* Check if data is properly inserted, updated, or deleted in your database.
-
----
-
-
-
-### Summary:
-
-| Step               | What to do                          |
-| ------------------ | ----------------------------------- |
-| 1. Database Setup  | Create database and tables          |
-| 2. DB Config       | Match MySQL credentials in code     |
-| 3. Run Server      | Start your Node.js server           |
-| 5. Test API        | Use Postman or browser forms        |
-
----
-
-
+ISC
