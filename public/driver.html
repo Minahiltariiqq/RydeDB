@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <title>Driver Form</title>
+</head>
+<body style="
+  background: url('https://png.pngtree.com/thumb_back/fh260/background/20250401/pngtree-a-driver-grips-the-steering-wheel-of-car-at-night-surrounded-image_17160970.jpg') no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 20px;
+">
+
+  <form id="driverForm" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="text-align: center;">Driver Form</h2>
+
+    <div class="form-group">
+      <label for="driverID">Driver ID</label>
+      <input type="number" id="driverID" name="driverID" required />
+    </div>
+
+    <div class="form-group">
+      <label for="license">License Number</label>
+      <input type="text" id="license" name="license" required />
+    </div>
+
+    <div class="form-group">
+      <label for="insurance_doc">Insurance Document</label>
+      <input type="text" id="insurance_doc" name="insurance_doc" required />
+    </div>
+
+    <div class="form-group">
+      <label for="availability">Availability</label>
+      <select id="availability" name="availability" required>
+        <option value="">Select</option>
+        <option value="1">Available</option> <option value="0">Unavailable</option> </select>
+    </div>
+
+    <div class="form-group">
+      <label for="driver_rating">Driver Rating</label>
+      <input type="number" id="driver_rating" name="driver_rating" step="0.01" min="0" max="5" required />
+    </div>
+
+    <div class="form-group">
+      <label for="Current_Location">Current Location</label>
+      <input type="text" id="Current_Location" name="Current_Location" required />
+    </div>
+
+    <div class="form-group">
+      <label for="userID">User ID</label>
+      <select id="userID" name="userID" required>
+        <option value="">Select User</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+      <label for="selectDriver">Select Driver (to Update/Delete)</label>
+      <select id="selectDriver">
+        <option value="">-- Select Driver ID --</option>
+        </select>
+    </div>
+
+    <div style="margin-top: 25px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <button type="submit">
+        <i class="fas fa-paper-plane"></i> Submit
+      </button>
+
+      <button type="button" class="action-btn update" onclick="updateDriver()">
+        <i class="fas fa-edit"></i> Update
+      </button>
+
+      <button type="button" class="action-btn delete" onclick="deleteDriver()">
+        <i class="fas fa-trash"></i> Delete
+      </button>
+    </div>
+  </form>
+
+  <script>
+    const driverForm = document.getElementById('driverForm');
+    const selectDriverDropdown = document.getElementById('selectDriver');
+    const userIDDropdown = document.getElementById('userID'); // Get the User ID dropdown
+
+    // --- Helper Functions to Reload Dropdowns ---
+    async function reloadDriverDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_driver_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const drivers = await response.json();
+        selectDriverDropdown.innerHTML = '<option value="">-- Select Driver ID --</option>';
+        drivers.forEach(driver => {
+          const option = document.createElement('option');
+          option.value = driver.driverID;
+          option.textContent = driver.driverID;
+          selectDriverDropdown.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Error loading driver IDs:', error);
+        alert('Failed to load driver IDs: ' + error.message);
+      }
+    }
+
+    async function reloadUserDropdownForDriverForm() { // Specific function for this form
+      try {
+        const response = await fetch('http://localhost:3000/get_user_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const users = await response.json();
+        userIDDropdown.innerHTML = '<option value="">Select User</option>'; // Clear existing options
+        users.forEach(u => {
+          const opt = document.createElement('option');
+          opt.value = u.userID;
+          opt.textContent = u.userID;
+          userIDDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading user IDs for driver form:', error);
+        alert('Failed to load user IDs for driver form: ' + error.message);
+      }
+    }
+
+    // --- Initial Load on DOM Content Loaded ---
+    document.addEventListener('DOMContentLoaded', async () => {
+      await reloadDriverDropdown();
+      await reloadUserDropdownForDriverForm(); // Load User IDs when the page loads
+    });
+
+    // --- Handle Driver Selection for Update/Delete ---
+    selectDriverDropdown.addEventListener('change', async function () {
+      const id = this.value;
+      if (!id) {
+        driverForm.reset(); // Clear form if no selection
+        return;
+      }
+      try {
+        const response = await fetch(`http://localhost:3000/driver/${id}`);
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const data = await response.json();
+        document.getElementById('driverID').value = data.driverID || '';
+        document.getElementById('license').value = data.license || '';
+        document.getElementById('insurance_doc').value = data.insurance_doc || '';
+        // Convert boolean to 1 or 0 for select box
+        document.getElementById('availability').value = data.availability ? '1' : '0';
+        document.getElementById('driver_rating').value = data.driver_rating || '';
+        document.getElementById('Current_Location').value = data.Current_Location || '';
+        document.getElementById('userID').value = data.userID || '';
+      } catch (error) {
+        console.error('Error fetching driver data:', error);
+        alert('Failed to fetch driver data: ' + error.message);
+        driverForm.reset();
+      }
+    });
+
+    // --- Handle Form Submission (Add Driver) ---
+    driverForm.addEventListener('submit', async (event) => {
+      event.preventDefault(); // Prevent default form submission (page reload)
+
+      const formData = new URLSearchParams(new FormData(driverForm));
+
+      // Convert availability from string "true"/"false" to boolean 1/0
+      const availabilityValue = formData.get('availability') === '1' ? 1 : 0;
+      formData.set('availability', availabilityValue);
+
+      try {
+        const response = await fetch('http://localhost:3000/submit_driver', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        });
+
+        if (response.ok) {
+          alert('Driver added successfully!');
+          driverForm.reset(); // Clear the form fields
+          await reloadDriverDropdown(); // Refresh driver dropdown
+          // No need to reload user dropdown after adding a driver
+        } else {
+          const errorText = await response.text();
+          alert('Failed to add driver: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error submitting form: ' + error.message);
+      }
+    });
+
+    // --- Update Driver Function ---
+    async function updateDriver() {
+      const formData = new URLSearchParams(new FormData(driverForm));
+
+      // Convert availability from string "true"/"false" to boolean 1/0
+      const availabilityValue = formData.get('availability') === '1' ? 1 : 0;
+      formData.set('availability', availabilityValue);
+
+      try {
+        const response = await fetch('http://localhost:3000/update_driver', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        });
+
+        if (response.ok) {
+          alert('Driver updated successfully!');
+          driverForm.reset();
+          await reloadDriverDropdown(); // Refresh driver dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to update driver: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error updating driver: ' + error.message);
+      }
+    }
+
+    // --- Delete Driver Function ---
+    async function deleteDriver() {
+      const driverID = document.getElementById('driverID').value;
+      if (!driverID) {
+        alert('Please select a driver to delete.');
+        return;
+      }
+      if (!confirm(`Are you sure you want to delete driver ${driverID}?`)) {
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/delete_driver', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `driverID=${encodeURIComponent(driverID)}`
+        });
+
+        if (response.ok) {
+          alert('Driver deleted successfully!');
+          driverForm.reset();
+          await reloadDriverDropdown(); // Refresh driver dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to delete driver: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error deleting driver: ' + error.message);
+      }
+    }
+  </script>
+</body>
+</html>

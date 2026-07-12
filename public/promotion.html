@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promotion Form</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --background-image: url('https://cdn.prod.website-files.com/64ad227a3e66387fc5d89320/6565c612ca55716251985a98_Select-How-To-Create-Single-Use-Coupon-Codes.jpg');
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column; /* Changed to column to stack elements */
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--background-image) no-repeat center center fixed;
+      background-size: cover;
+      gap: 20px; /* Space between select and form */
+    }
+
+    form {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 25px 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #eee;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    }
+
+    label {
+      font-weight: 600;
+      color: #eee;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #222;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.4);
+      transition: border-color 0.3s ease, background 0.3s ease;
+      margin-top: 6px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #8e44ad;
+      background: rgba(255, 255, 255, 0.45);
+      outline: none;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #8e44ad;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(142, 68, 173, 0.6);
+    }
+
+    button:hover {
+      background-color: #732d91;
+      box-shadow: 0 6px 16px rgba(115, 45, 145, 0.8);
+    }
+
+    .update {
+      background-color: #3498db;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.6);
+    }
+    .update:hover {
+      background-color: #2c81ba;
+      box-shadow: 0 6px 16px rgba(44, 129, 186, 0.8);
+    }
+
+    .delete {
+      background-color: #e74c3c;
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.6);
+    }
+    .delete:hover {
+      background-color: #c0392b;
+      box-shadow: 0 6px 16px rgba(192, 57, 43, 0.8);
+    }
+
+    /* Styling for the select dropdown */
+    #selectPromotion {
+      width: 100%;
+      max-width: 600px; /* Constrain width like the form */
+      padding: 8px 10px;
+      margin: 0 auto; /* Center it */
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 6px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #222;
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.4);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    #selectPromotion:focus {
+      border-color: #8e44ad;
+      background: rgba(255, 255, 255, 0.45);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="width: 100%; max-width: 600px; text-align: center; color: white; font-weight: 600;">
+    <label for="selectPromotion">Select Promotion ID</label>
+    <select id="selectPromotion">
+      <option value="">-- Select Promotion ID --</option>
+    </select>
+  </div>
+
+  <form id="promotionForm">
+    <h2>Promotion Form</h2>
+
+    <label>Promotion ID:
+      <input type="text" name="promotion_id" id="promotionID" required />
+    </label>
+
+    <label>Promo Code:
+      <input type="text" name="promo_code" required />
+    </label>
+
+    <label>Discount Percent:
+      <input type="number" name="discount_percent" step="0.01" min="0" max="100" required />
+    </label>
+
+    <label>Valid From:
+      <input type="date" name="valid_from" required />
+    </label>
+
+    <label>Valid To:
+      <input type="date" name="valid_to" required />
+    </label>
+
+    <label>Description:
+      <textarea name="description" rows="3" required></textarea>
+    </label>
+
+    <label>Status:
+      <input type="text" name="status" required />
+    </label>
+
+    <div class="button-container">
+      <button type="submit">
+        <i class="fas fa-paper-plane"></i> Submit
+      </button>
+
+      <button type="button" class="update" onclick="updatePromotion()">
+        <i class="fas fa-edit"></i> Update
+      </button>
+
+      <button type="button" class="delete" onclick="deletePromotion()">
+        <i class="fas fa-trash"></i> Delete
+      </button>
+    </div>
+  </form>
+<script>
+  const promotionForm = document.getElementById('promotionForm');
+  const selectPromotionDropdown = document.getElementById('selectPromotion');
+
+  // --- Helper Functions to Reload Dropdowns ---
+  async function reloadPromotionDropdown() {
+    try {
+      const response = await fetch('http://localhost:3000/get_promotion_ids');
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+      }
+      const promotions = await response.json();
+      selectPromotionDropdown.innerHTML = '<option value="">-- Select Promotion ID --</option>';
+      promotions.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.promotionID || p.promotion_id;
+        opt.textContent = p.promotionID || p.promotion_id;
+        selectPromotionDropdown.appendChild(opt);
+      });
+    } catch (error) {
+      console.error('Error loading promotion IDs:', error);
+      alert('Failed to load promotion IDs: ' + error.message);
+    }
+  }
+
+  // --- Initial Load on DOM Content Loaded ---
+  document.addEventListener('DOMContentLoaded', async () => {
+    await reloadPromotionDropdown();
+  });
+
+  // --- Handle Promotion Selection for Update/Delete ---
+  selectPromotionDropdown.addEventListener('change', async (e) => {
+    const id = e.target.value;
+    if (!id) {
+      promotionForm.reset(); // Clear form if no selection
+      return;
+    }
+    try {
+      const response = await fetch(`http://localhost:3000/promotion/${id}`);
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+      }
+      const data = await response.json();
+
+      // Populate form fields, using fallbacks for naming conventions
+      document.getElementById('promotionID').value = data.promotionID || data.promotion_id || '';
+      document.querySelector('[name="promo_code"]').value = data.promo_code || '';
+      document.querySelector('[name="discount_percent"]').value = data.discount_percent || '';
+      document.querySelector('[name="description"]').value = data.description || '';
+      document.querySelector('[name="status"]').value = data.status || '';
+      // Format date inputs
+      document.querySelector('[name="valid_from"]').value = data.valid_from ? data.valid_from.split('T')[0] : '';
+      document.querySelector('[name="valid_to"]').value = data.valid_to ? data.valid_to.split('T')[0] : '';
+
+    } catch (error) {
+      console.error('Error fetching promotion data:', error);
+      alert('Failed to fetch promotion data: ' + error.message);
+      promotionForm.reset();
+    }
+  });
+
+  // --- Handle Form Submission (Add Promotion) ---
+  promotionForm.addEventListener('submit', async (event) => {
+    event.preventDefault(); // Prevent default form submission (page reload)
+
+    const formData = new URLSearchParams(new FormData(promotionForm));
+
+    try {
+      const response = await fetch('http://localhost:3000/submit_promotion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
+      });
+
+      if (response.ok) {
+        alert('Promotion added successfully!');
+        promotionForm.reset(); // Clear the form fields
+        await reloadPromotionDropdown(); // Refresh promotion dropdown
+      } else {
+        const errorText = await response.text();
+        alert('Failed to add promotion: ' + errorText);
+      }
+    } catch (error) {
+      alert('Error submitting form: ' + error.message);
+    }
+  });
+
+  // --- Update Promotion Function ---
+  async function updatePromotion() {
+    const formData = new URLSearchParams(new FormData(promotionForm));
+
+    try {
+      const response = await fetch('http://localhost:3000/update_promotion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
+      });
+
+      if (response.ok) {
+        alert('Promotion updated successfully!');
+        promotionForm.reset();
+        await reloadPromotionDropdown(); // Refresh promotion dropdown
+      } else {
+        const errorText = await response.text();
+        alert('Failed to update promotion: ' + errorText);
+      }
+    } catch (error) {
+      alert('Error updating promotion: ' + error.message);
+    }
+  }
+
+  // --- Delete Promotion Function ---
+  async function deletePromotion() {
+    const promotionID = document.getElementById('promotionID').value; // Get ID from the input field
+    if (!promotionID) {
+      alert('Please select or enter a Promotion ID to delete.');
+      return;
+    }
+    if (!confirm(`Are you sure you want to delete promotion ${promotionID}?`)) {
+      return;
+    }
+
+    try {
+      const response = await fetch('http://localhost:3000/delete_promotion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `promotion_id=${encodeURIComponent(promotionID)}` // Ensure correct parameter name for backend
+      });
+
+      if (response.ok) {
+        alert('Promotion deleted successfully!');
+        promotionForm.reset();
+        await reloadPromotionDropdown(); // Refresh promotion dropdown
+      } else {
+        const errorText = await response.text();
+        alert('Failed to delete promotion: ' + errorText);
+      }
+    } catch (error) {
+      alert('Error deleting promotion: ' + error.message);
+    }
+  }
+</script>
+</body>
+</html>

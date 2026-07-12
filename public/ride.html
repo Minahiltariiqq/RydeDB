@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ride Form</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --background-image: url('https://media.istockphoto.com/id/2169109477/photo/mom-driving-son-to-school-in-car-for-back-to-school-season.jpg?s=612x612&w=0&k=20&c=UzVK2YcM17gC90xWqjyGs17AFPoHg460Y1A93jwItNw=');
+    }
+
+    body {
+      background: var(--background-image) no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column; /* Changed to column to stack elements */
+      justify-content: center;
+      align-items: center; /* Center horizontally */
+      min-height: 100vh;
+      gap: 20px; /* Space between select and form */
+    }
+
+    form {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 25px 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #eee;
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(0,0,0,0.6);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: #eee;
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 4px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 6px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #222;
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.4);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: #8e44ad;
+      background: rgba(255, 255, 255, 0.45);
+      outline: none;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #8e44ad;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(142, 68, 173, 0.6);
+    }
+
+    button:hover {
+      background-color: #732d91;
+      box-shadow: 0 6px 16px rgba(115, 45, 145, 0.8);
+    }
+
+    .update {
+      background-color: #3498db;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.6);
+    }
+    .update:hover {
+      background-color: #2c81ba;
+      box-shadow: 0 6px 16px rgba(44, 129, 186, 0.8);
+    }
+
+    .delete {
+      background-color: #e74c3c;
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.6);
+    }
+    .delete:hover {
+      background-color: #c0392b;
+      box-shadow: 0 6px 16px rgba(192, 57, 43, 0.8);
+    }
+
+    /* Styling for the selectRide dropdown (now centered) */
+    #selectRide {
+      width: 100%;
+      max-width: 600px; /* Constrain width like the form */
+      padding: 8px 10px;
+      margin: 0 auto; /* Center it */
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 6px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #222;
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.4);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    #selectRide:focus {
+      border-color: #8e44ad;
+      background: rgba(255, 255, 255, 0.45);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="width: 100%; max-width: 600px; text-align: center; color: white; font-weight: 600;">
+    <label for="selectRide">Select Ride ID</label>
+    <select id="selectRide">
+      <option value="">-- Select Ride ID --</option>
+    </select>
+  </div>
+
+  <form id="rideForm">
+    <h2>Ride Form</h2>
+
+    <label>Ride ID:
+      <input type="number" name="ride_id" id="rideID" required />
+    </label>
+
+    <label>Pickup Location:
+      <input type="text" name="pickup_location" required />
+    </label>
+
+    <label>Dropoff Location:
+      <input type="text" name="dropoff_location" required />
+    </label>
+
+    <label>Proximity (km):
+      <input type="number" step="0.01" name="proximity" required />
+    </label>
+
+    <label>Status:
+      <input type="text" name="status" required />
+    </label>
+
+    <label>Availability:
+      <select name="availability" required>
+        <option value="">Select</option>
+        <option value="1">Available</option>
+        <option value="0">Not Available</option>
+      </select>
+    </label>
+
+    <label>Booking Date:
+      <input type="date" name="booking_date" required />
+    </label>
+
+    <label>Price:
+      <input type="number" step="0.01" name="price" required />
+    </label>
+
+    <label>Preference:
+      <input type="text" name="preference" required />
+    </label>
+
+    <label>Driver ID:
+      <select id="driverDropdown" name="driver_id" required>
+        <option value="">Select Driver</option>
+      </select>
+    </label>
+
+    <label>Passenger ID:
+      <select id="passengerDropdown" name="passenger_id" required>
+        <option value="">Select Passenger</option>
+      </select>
+    </label>
+
+    <label>Vehicle ID:
+      <select id="vehicleDropdown" name="vehicle_id" required>
+        <option value="">Select Vehicle</option>
+      </select>
+    </label>
+
+    <label>Promotion ID:
+      <select id="promotionDropdown" name="promotion_id" required>
+        <option value="">Select Promotion</option>
+      </select>
+    </label>
+
+    <div class="button-container">
+      <button type="submit">
+        <i class="fas fa-paper-plane"></i> Submit
+      </button>
+
+      <button type="button" class="update" onclick="updateRide()">
+        <i class="fas fa-edit"></i> Update
+      </button>
+
+      <button type="button" class="delete" onclick="deleteRide()">
+        <i class="fas fa-trash"></i> Delete
+      </button>
+    </div>
+  </form>
+
+  <script>
+    const rideForm = document.getElementById('rideForm');
+    const selectRideDropdown = document.getElementById('selectRide');
+    const driverDropdown = document.getElementById('driverDropdown');
+    const passengerDropdown = document.getElementById('passengerDropdown');
+    const vehicleDropdown = document.getElementById('vehicleDropdown');
+    const promotionDropdown = document.getElementById('promotionDropdown');
+
+    // --- Helper Functions to Reload Dropdowns ---
+    async function reloadRideDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_ride_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const rides = await response.json();
+        selectRideDropdown.innerHTML = '<option value="">-- Select Ride ID --</option>';
+        rides.forEach(r => {
+          const opt = document.createElement('option');
+          // Use a fallback for rideID if the key from DB is different (e.g., ride_id)
+          opt.value = r.rideID || r.ride_id;
+          opt.textContent = r.rideID || r.ride_id;
+          selectRideDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading ride IDs:', error);
+        alert('Failed to load ride IDs: ' + error.message);
+      }
+    }
+
+    async function reloadDriverDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_driver_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const drivers = await response.json();
+        driverDropdown.innerHTML = '<option value="">Select Driver</option>';
+        drivers.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.driverID || d.driver_id; // Added fallback for driver_id
+          opt.textContent = d.driverID || d.driver_id;
+          driverDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading driver IDs:', error);
+      }
+    }
+
+    async function reloadPassengerDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_passenger_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const passengers = await response.json();
+        passengerDropdown.innerHTML = '<option value="">Select Passenger</option>';
+        passengers.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.passengerID || p.passenger_id; // Added fallback for passenger_id
+          opt.textContent = p.passengerID || p.passenger_id;
+          passengerDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading passenger IDs:', error);
+      }
+    }
+
+    async function reloadVehicleDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_vehicle_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const vehicles = await response.json();
+        vehicleDropdown.innerHTML = '<option value="">Select Vehicle</option>';
+        vehicles.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.vehicleID || v.vehicle_id; // Added fallback for vehicle_id
+          opt.textContent = v.vehicleID || v.vehicle_id;
+          vehicleDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading vehicle IDs:', error);
+      }
+    }
+
+    async function reloadPromotionDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_promotion_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const promotions = await response.json();
+        promotionDropdown.innerHTML = '<option value="">Select Promotion</option>';
+        promotions.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.promotionID || p.promotion_id; // Added fallback for promotion_id
+          opt.textContent = p.promotionID || p.promotion_id;
+          promotionDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading promotion IDs:', error);
+      }
+    }
+
+    // --- Initial Load on DOM Content Loaded ---
+    document.addEventListener('DOMContentLoaded', async () => {
+      await reloadRideDropdown();
+      await reloadDriverDropdown();
+      await reloadPassengerDropdown();
+      await reloadVehicleDropdown();
+      await reloadPromotionDropdown();
+    });
+
+    // --- Handle Ride Selection for Update/Delete ---
+    selectRideDropdown.addEventListener('change', async (e) => {
+      const id = e.target.value;
+      if (!id) {
+        rideForm.reset(); // Clear form if no selection
+        return;
+      }
+      try {
+        const response = await fetch(`http://localhost:3000/ride/${id}`);
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const data = await response.json();
+
+        // Populate form fields, ensuring correct ID for ride_id input
+        document.getElementById('rideID').value = data.rideID || data.ride_id || '';
+        document.querySelector('[name="pickup_location"]').value = data.pickup_location || '';
+        document.querySelector('[name="dropoff_location"]').value = data.dropoff_location || '';
+        document.querySelector('[name="proximity"]').value = data.proximity || '';
+        document.querySelector('[name="status"]').value = data.status || '';
+        document.querySelector('[name="booking_date"]').value = data.booking_date ? data.booking_date.split('T')[0] : ''; // Format date for input type="date"
+        document.querySelector('[name="price"]').value = data.price || '';
+        document.querySelector('[name="preference"]').value = data.preference || '';
+
+        // Handle boolean select fields
+        document.querySelector('[name="availability"]').value = data.availability ? '1' : '0';
+
+        // Populate related entity IDs - Using fallbacks for common naming conventions
+        document.querySelector('[name="driver_id"]').value = data.driverID || data.driver_id || '';
+        document.querySelector('[name="passenger_id"]').value = data.passengerID || data.passenger_id || '';
+        document.querySelector('[name="vehicle_id"]').value = data.vehicleID || data.vehicle_id || '';
+        document.querySelector('[name="promotion_id"]').value = data.promotionID || data.promotion_id || '';
+
+      } catch (error) {
+        console.error('Error fetching ride data:', error);
+        alert('Failed to fetch ride data: ' + error.message);
+        rideForm.reset();
+      }
+    });
+
+    // --- Handle Form Submission (Add Ride) ---
+    rideForm.addEventListener('submit', async (event) => {
+      event.preventDefault(); // Prevent default form submission (page reload)
+
+      const formData = new URLSearchParams(new FormData(rideForm));
+
+      // Convert boolean value to 1 or 0 for backend
+      formData.set('availability', formData.get('availability') === '1' ? 1 : 0);
+
+      try {
+        const response = await fetch('http://localhost:3000/submit_ride', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        });
+
+        if (response.ok) {
+          alert('Ride added successfully!');
+          rideForm.reset(); // Clear the form fields
+          await reloadRideDropdown(); // Refresh ride dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to add ride: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error submitting form: ' + error.message);
+      }
+    });
+
+    // --- Update Ride Function ---
+    async function updateRide() {
+      const formData = new URLSearchParams(new FormData(rideForm));
+
+      // Convert boolean value to 1 or 0 for backend
+      formData.set('availability', formData.get('availability') === '1' ? 1 : 0);
+
+      try {
+        const response = await fetch('http://localhost:3000/update_ride', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        });
+
+        if (response.ok) {
+          alert('Ride updated successfully!');
+          rideForm.reset();
+          await reloadRideDropdown(); // Refresh ride dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to update ride: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error updating ride: ' + error.message);
+      }
+    }
+
+    // --- Delete Ride Function ---
+    async function deleteRide() {
+      const rideID = document.getElementById('rideID').value; // Get ID from the input field
+      if (!rideID) {
+        alert('Please select a Ride ID to delete.');
+        return;
+      }
+      if (!confirm(`Are you sure you want to delete ride ${rideID}?`)) {
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/delete_ride', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `ride_id=${encodeURIComponent(rideID)}`
+        });
+
+        if (response.ok) {
+          alert('Ride deleted successfully!');
+          rideForm.reset();
+          await reloadRideDropdown(); // Refresh ride dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to delete ride: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error deleting ride: ' + error.message);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ride History Form</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --background-image: url('https://img.freepik.com/premium-photo/record-keeping-text-concept-write-notebook-wooden-background_301012-5705.jpg');
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column; /* Changed to column to stack elements */
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--background-image) no-repeat center center fixed;
+      background-size: cover;
+      gap: 20px; /* Space between select and form */
+    }
+
+    form {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 25px 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #eee;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    }
+
+    label {
+      font-weight: 600;
+      color: #eee;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+    }
+
+    input[type="number"],
+    select,
+    textarea {
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #222;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.4);
+      transition: border-color 0.3s ease, background 0.3s ease;
+      margin-top: 6px;
+      resize: vertical;
+    }
+
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #8e44ad;
+      background: rgba(255, 255, 255, 0.45);
+      outline: none;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #8e44ad;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(142, 68, 173, 0.6);
+    }
+
+    button:hover {
+      background-color: #732d91;
+      box-shadow: 0 6px 16px rgba(115, 45, 145, 0.8);
+    }
+
+    .update {
+      background-color: #3498db;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.6);
+    }
+    .update:hover {
+      background-color: #2c81ba;
+      box-shadow: 0 6px 16px rgba(44, 129, 186, 0.8);
+    }
+
+    .delete {
+      background-color: #e74c3c;
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.6);
+    }
+    .delete:hover {
+      background-color: #c0392b;
+      box-shadow: 0 6px 16px rgba(192, 57, 43, 0.8);
+    }
+
+    /* Styling for the select dropdown */
+    #selectRideHistory {
+      width: 100%;
+      max-width: 600px; /* Constrain width like the form */
+      padding: 8px 10px;
+      margin: 0 auto; /* Center it */
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 6px;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #222;
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.4);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    #selectRideHistory:focus {
+      border-color: #8e44ad;
+      background: rgba(255, 255, 255, 0.45);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="width: 100%; max-width: 600px; text-align: center; color: white; font-weight: 600;">
+    <label for="selectRideHistory">Select Ride History ID</label>
+    <select id="selectRideHistory">
+      <option value="">-- Select Ride History ID --</option>
+    </select>
+  </div>
+
+  <form id="rideHistoryForm">
+    <h2>Ride History Form</h2>
+
+    <label>Ride History ID:
+      <input type="number" name="ride_history_id" id="rideHistoryID" required />
+    </label>
+
+    <label>Passenger ID:
+      <select id="passengerDropdown" name="passenger_id" required>
+        <option value="">Select Passenger</option>
+      </select>
+    </label>
+
+    <label>Driver ID:
+      <select id="driverDropdown" name="driver_id" required>
+        <option value="">Select Driver</option>
+      </select>
+    </label>
+
+    <label>Ride ID:
+      <select id="rideDropdown" name="ride_id" required>
+        <option value="">Select Ride</option>
+      </select>
+    </label>
+
+    <label>Journey:
+      <textarea name="journey" rows="4" placeholder="Enter journey details" required></textarea>
+    </label>
+
+    <div class="button-container">
+      <button type="submit">
+        <i class="fas fa-paper-plane"></i> Submit
+      </button>
+
+      <button type="button" class="update" onclick="updateRideHistory()">
+        <i class="fas fa-edit"></i> Update
+      </button>
+
+      <button type="button" class="delete" onclick="deleteRideHistory()">
+        <i class="fas fa-trash"></i> Delete
+      </button>
+    </div>
+  </form>
+
+  <script>
+    const rideHistoryForm = document.getElementById('rideHistoryForm');
+    const selectRideHistoryDropdown = document.getElementById('selectRideHistory');
+    const passengerDropdown = document.getElementById('passengerDropdown');
+    const driverDropdown = document.getElementById('driverDropdown');
+    const rideDropdown = document.getElementById('rideDropdown');
+
+    // --- Helper Functions to Reload Dropdowns ---
+    async function reloadRideHistoryDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_ride_history_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const rideHistories = await response.json();
+        selectRideHistoryDropdown.innerHTML = '<option value="">-- Select Ride History ID --</option>';
+        rideHistories.forEach(rh => {
+          const opt = document.createElement('option');
+          // Backend returns 'RideHistoryID' (capitalized)
+          opt.value = rh.RideHistoryID; 
+          opt.textContent = rh.RideHistoryID;
+          selectRideHistoryDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading ride history IDs:', error);
+        alert('Failed to load ride history IDs: ' + error.message);
+      }
+    }
+
+    async function reloadPassengerDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_passenger_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const passengers = await response.json();
+        passengerDropdown.innerHTML = '<option value="">Select Passenger</option>';
+        passengers.forEach(p => {
+          const opt = document.createElement('option');
+          // Backend returns 'passengerID' (capitalized)
+          opt.value = p.passengerID;
+          opt.textContent = p.passengerID;
+          passengerDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading passenger IDs:', error);
+        // Do not alert here to avoid multiple alerts on initial load if some IDs fail
+      }
+    }
+
+    async function reloadDriverDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_driver_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const drivers = await response.json();
+        driverDropdown.innerHTML = '<option value="">Select Driver</option>';
+        drivers.forEach(d => {
+          const opt = document.createElement('option');
+          // Backend returns 'driverID' (capitalized)
+          opt.value = d.driverID;
+          opt.textContent = d.driverID;
+          driverDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading driver IDs:', error);
+        // Do not alert here
+      }
+    }
+
+    async function reloadRideDropdown() {
+      try {
+        const response = await fetch('http://localhost:3000/get_ride_ids');
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const rides = await response.json();
+        rideDropdown.innerHTML = '<option value="">Select Ride</option>';
+        rides.forEach(r => {
+          const opt = document.createElement('option');
+          // Backend returns 'rideID' (capitalized)
+          opt.value = r.rideID;
+          opt.textContent = r.rideID;
+          rideDropdown.appendChild(opt);
+        });
+      } catch (error) {
+        console.error('Error loading ride IDs:', error);
+        // Do not alert here
+      }
+    }
+
+    // --- Initial Load on DOM Content Loaded ---
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load all dropdowns concurrently for better performance
+      await Promise.all([
+        reloadRideHistoryDropdown(),
+        reloadPassengerDropdown(),
+        reloadDriverDropdown(),
+        reloadRideDropdown()
+      ]);
+    });
+
+    // --- Handle Ride History Selection for Update/Delete ---
+    selectRideHistoryDropdown.addEventListener('change', async (e) => {
+      const id = e.target.value;
+      if (!id) {
+        rideHistoryForm.reset(); // Clear form if no selection
+        return;
+      }
+      try {
+        const response = await fetch(`http://localhost:3000/ride_history/${id}`);
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+        }
+        const data = await response.json();
+
+        // Populate form fields, using actual backend field names
+        document.getElementById('rideHistoryID').value = data.RideHistoryID || '';
+        document.querySelector('[name="journey"]').value = data.journey || '';
+
+        // Populate related entity IDs, ensuring the correct dropdown is selected
+        passengerDropdown.value = data.passengerID || '';
+        driverDropdown.value = data.driverID || '';
+        rideDropdown.value = data.rideID || '';
+
+      } catch (error) {
+        console.error('Error fetching ride history data:', error);
+        alert('Failed to fetch ride history data: ' + error.message);
+        rideHistoryForm.reset();
+      }
+    });
+
+    // --- Handle Form Submission (Add Ride History) ---
+    rideHistoryForm.addEventListener('submit', async (event) => {
+      event.preventDefault(); // Prevent default form submission (page reload)
+
+      const formData = new URLSearchParams(new FormData(rideHistoryForm));
+
+      try {
+        const response = await fetch('http://localhost:3000/submit_ride_history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        });
+
+        if (response.ok) {
+          alert('Ride History added successfully!');
+          rideHistoryForm.reset(); // Clear the form fields
+          await reloadRideHistoryDropdown(); // Refresh ride history dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to add ride history: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error submitting form: ' + error.message);
+      }
+    });
+
+    // --- Update Ride History Function ---
+    async function updateRideHistory() {
+      const formData = new URLSearchParams(new FormData(rideHistoryForm));
+
+      try {
+        const response = await fetch('http://localhost:3000/update_ride_history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: formData.toString()
+        });
+
+        if (response.ok) {
+          alert('Ride History updated successfully!');
+          rideHistoryForm.reset();
+          await reloadRideHistoryDropdown(); // Refresh ride history dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to update ride history: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error updating ride history: ' + error.message);
+      }
+    }
+
+    // --- Delete Ride History Function ---
+    async function deleteRideHistory() {
+      const rideHistoryID = document.getElementById('rideHistoryID').value; // Get ID from the input field
+      if (!rideHistoryID) {
+        alert('Please select or enter a Ride History ID to delete.');
+        return;
+      }
+      // Replaced confirm with window.confirm as per instructions
+      if (!window.confirm(`Are you sure you want to delete ride history ${rideHistoryID}?`)) {
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/delete_ride_history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `ride_history_id=${encodeURIComponent(rideHistoryID)}` // Ensure correct parameter name for backend
+        });
+
+        if (response.ok) {
+          alert('Ride History deleted successfully!');
+          rideHistoryForm.reset();
+          await reloadRideHistoryDropdown(); // Refresh ride history dropdown
+        } else {
+          const errorText = await response.text();
+          alert('Failed to delete ride history: ' + errorText);
+        }
+      } catch (error) {
+        alert('Error deleting ride history: ' + error.message);
+      }
+    }
+  </script>
+
+</body>
+</html>
