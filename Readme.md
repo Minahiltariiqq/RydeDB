@@ -2,6 +2,8 @@
 
 A full stack ride hailing management system built with Node.js, Express and MySQL.
 
+Live: https://rydedb.vercel.app
+
 ## Overview
 
 RydeDB models the core operations of a ride hailing platform — managing users, drivers, passengers, vehicles, rides, payments, promotions, feedback and support requests — through a clean web interface backed by a relational database. The server automatically creates its own database tables on startup so setup only requires an empty MySQL database.
