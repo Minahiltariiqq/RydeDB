@@ -255,7 +255,7 @@
     // --- Helper Functions to Reload Dropdowns ---
     async function reloadRideDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_ride_ids');
+        const response = await fetch('/get_ride_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -277,7 +277,7 @@
 
     async function reloadDriverDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_driver_ids');
+        const response = await fetch('/get_driver_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -297,7 +297,7 @@
 
     async function reloadPassengerDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_passenger_ids');
+        const response = await fetch('/get_passenger_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -317,7 +317,7 @@
 
     async function reloadVehicleDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_vehicle_ids');
+        const response = await fetch('/get_vehicle_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -337,7 +337,7 @@
 
     async function reloadPromotionDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_promotion_ids');
+        const response = await fetch('/get_promotion_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -372,7 +372,7 @@
         return;
       }
       try {
-        const response = await fetch(`http://localhost:3000/ride/${id}`);
+        const response = await fetch(`/ride/${id}`);
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -415,7 +415,7 @@
       formData.set('availability', formData.get('availability') === '1' ? 1 : 0);
 
       try {
-        const response = await fetch('http://localhost:3000/submit_ride', {
+        const response = await fetch('/submit_ride', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -442,7 +442,7 @@
       formData.set('availability', formData.get('availability') === '1' ? 1 : 0);
 
       try {
-        const response = await fetch('http://localhost:3000/update_ride', {
+        const response = await fetch('/update_ride', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -473,7 +473,7 @@
       }
 
       try {
-        const response = await fetch('http://localhost:3000/delete_ride', {
+        const response = await fetch('/delete_ride', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: `ride_id=${encodeURIComponent(rideID)}`

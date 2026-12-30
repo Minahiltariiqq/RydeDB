@@ -85,7 +85,7 @@
     // --- Helper Functions to Reload Dropdowns ---
     async function reloadPassengerDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_passenger_ids');
+        const response = await fetch('/get_passenger_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -106,7 +106,7 @@
 
     async function reloadUserDropdownForPassengerForm() {
       try {
-        const response = await fetch('http://localhost:3000/get_user_ids');
+        const response = await fetch('/get_user_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -139,7 +139,7 @@
         return;
       }
       try {
-        const response = await fetch(`http://localhost:3000/passenger/${id}`);
+        const response = await fetch(`/passenger/${id}`);
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -164,7 +164,7 @@
       const formData = new URLSearchParams(new FormData(passengerForm));
 
       try {
-        const response = await fetch('http://localhost:3000/submit_passenger', {
+        const response = await fetch('/submit_passenger', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -188,7 +188,7 @@
       const formData = new URLSearchParams(new FormData(passengerForm));
 
       try {
-        const response = await fetch('http://localhost:3000/update_passenger', {
+        const response = await fetch('/update_passenger', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -219,7 +219,7 @@
       }
 
       try {
-        const response = await fetch('http://localhost:3000/delete_passenger', {
+        const response = await fetch('/delete_passenger', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: `passengerID=${encodeURIComponent(passengerID)}`

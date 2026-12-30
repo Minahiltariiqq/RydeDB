@@ -215,7 +215,7 @@
   // --- Helper Functions to Reload Dropdowns ---
   async function reloadPromotionDropdown() {
     try {
-      const response = await fetch('http://localhost:3000/get_promotion_ids');
+      const response = await fetch('/get_promotion_ids');
       if (!response.ok) {
         const errorText = await response.text();
         throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -247,7 +247,7 @@
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3000/promotion/${id}`);
+      const response = await fetch(`/promotion/${id}`);
       if (!response.ok) {
         const errorText = await response.text();
         throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -278,7 +278,7 @@
     const formData = new URLSearchParams(new FormData(promotionForm));
 
     try {
-      const response = await fetch('http://localhost:3000/submit_promotion', {
+      const response = await fetch('/submit_promotion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formData.toString()
@@ -302,7 +302,7 @@
     const formData = new URLSearchParams(new FormData(promotionForm));
 
     try {
-      const response = await fetch('http://localhost:3000/update_promotion', {
+      const response = await fetch('/update_promotion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formData.toString()
@@ -333,7 +333,7 @@
     }
 
     try {
-      const response = await fetch('http://localhost:3000/delete_promotion', {
+      const response = await fetch('/delete_promotion', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: `promotion_id=${encodeURIComponent(promotionID)}` // Ensure correct parameter name for backend

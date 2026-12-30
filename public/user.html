@@ -63,7 +63,7 @@
     async function reloadUserDropdown() {
       try {
         // IMPORTANT: Specify the full URL including the port 3000
-        const response = await fetch('http://localhost:3000/get_user_ids');
+        const response = await fetch('/get_user_ids');
 
         if (!response.ok) {
           // If response is not OK, read as text and throw error
@@ -96,7 +96,7 @@
 
       try {
         // IMPORTANT: Specify the full URL including the port 3000
-        const response = await fetch('http://localhost:3000/add_user', {
+        const response = await fetch('/add_user', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -124,7 +124,7 @@
       }
       try {
         // IMPORTANT: Specify the full URL including the port 3000
-        const response = await fetch(`http://localhost:3000/user/${id}`);
+        const response = await fetch(`/user/${id}`);
 
         if (!response.ok) {
            const errorText = await response.text();
@@ -148,7 +148,7 @@
       const formData = new URLSearchParams(new FormData(userForm));
       try {
         // IMPORTANT: Specify the full URL including the port 3000
-        const response = await fetch('http://localhost:3000/update_user', {
+        const response = await fetch('/update_user', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -180,7 +180,7 @@
 
       try {
         // IMPORTANT: Specify the full URL including the port 3000
-        const response = await fetch('http://localhost:3000/delete_user', {
+        const response = await fetch('/delete_user', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: `userID=${encodeURIComponent(id)}`

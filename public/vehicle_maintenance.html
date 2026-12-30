@@ -221,7 +221,7 @@
   // --- Helper Functions to Reload Dropdowns ---
   async function reloadMaintenanceDropdown() {
     try {
-      const response = await fetch('http://localhost:3000/get_maintenance_ids');
+      const response = await fetch('/get_maintenance_ids');
       if (!response.ok) {
         const errorText = await response.text();
         throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -243,7 +243,7 @@
 
   async function reloadVehicleDropdown() {
     try {
-      const response = await fetch('http://localhost:3000/get_vehicle_ids');
+      const response = await fetch('/get_vehicle_ids');
       if (!response.ok) {
         const errorText = await response.text();
         throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -279,7 +279,7 @@
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3000/maintenance/${id}`);
+      const response = await fetch(`/maintenance/${id}`);
       if (!response.ok) {
         const errorText = await response.text();
         throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -310,7 +310,7 @@
     const formData = new URLSearchParams(new FormData(vehicleMaintenanceForm));
 
     try {
-      const response = await fetch('http://localhost:3000/submit_vehicle_maintenance', {
+      const response = await fetch('/submit_vehicle_maintenance', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formData.toString()
@@ -334,7 +334,7 @@
     const formData = new URLSearchParams(new FormData(vehicleMaintenanceForm));
 
     try {
-      const response = await fetch('http://localhost:3000/update_maintenance', {
+      const response = await fetch('/update_maintenance', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formData.toString()
@@ -366,7 +366,7 @@
     }
 
     try {
-      const response = await fetch('http://localhost:3000/delete_maintenance', {
+      const response = await fetch('/delete_maintenance', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: `maintenance_id=${encodeURIComponent(maintenanceID)}` // Ensure correct parameter name for backend

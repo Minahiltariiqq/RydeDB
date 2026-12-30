@@ -217,7 +217,7 @@
     // --- Helper Functions to Reload Dropdowns ---
     async function reloadRideHistoryDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_ride_history_ids');
+        const response = await fetch('/get_ride_history_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -239,7 +239,7 @@
 
     async function reloadPassengerDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_passenger_ids');
+        const response = await fetch('/get_passenger_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -261,7 +261,7 @@
 
     async function reloadDriverDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_driver_ids');
+        const response = await fetch('/get_driver_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -283,7 +283,7 @@
 
     async function reloadRideDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_ride_ids');
+        const response = await fetch('/get_ride_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -322,7 +322,7 @@
         return;
       }
       try {
-        const response = await fetch(`http://localhost:3000/ride_history/${id}`);
+        const response = await fetch(`/ride_history/${id}`);
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -352,7 +352,7 @@
       const formData = new URLSearchParams(new FormData(rideHistoryForm));
 
       try {
-        const response = await fetch('http://localhost:3000/submit_ride_history', {
+        const response = await fetch('/submit_ride_history', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -376,7 +376,7 @@
       const formData = new URLSearchParams(new FormData(rideHistoryForm));
 
       try {
-        const response = await fetch('http://localhost:3000/update_ride_history', {
+        const response = await fetch('/update_ride_history', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -408,7 +408,7 @@
       }
 
       try {
-        const response = await fetch('http://localhost:3000/delete_ride_history', {
+        const response = await fetch('/delete_ride_history', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: `ride_history_id=${encodeURIComponent(rideHistoryID)}` // Ensure correct parameter name for backend

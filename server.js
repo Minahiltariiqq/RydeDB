@@ -6,7 +6,7 @@ const path = require('path');
 const cors = require('cors'); // NEW: Import cors
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -15,19 +15,31 @@ app.use(express.static(path.join(__dirname, 'public'))); // Assuming your HTML f
 app.use(cors()); // NEW: Enable CORS for all requests
 
 // MySQL Connection
-const db = mysql.createConnection({
-    host: '127.0.0.1',
-    user: 'root',
-    password: '',
-    database: 'coursedb'
+// Uses environment variables online, and local MySQL defaults on your computer
+const db = mysql.createPool({
+    host: process.env.DB_HOST || process.env.TIDB_HOST || '127.0.0.1',
+    port: Number(process.env.DB_PORT || process.env.TIDB_PORT) || 3306,
+    user: process.env.DB_USER || process.env.TIDB_USER || 'root',
+    password: process.env.DB_PASSWORD || process.env.TIDB_PASSWORD || '',
+    database: process.env.DB_NAME || process.env.TIDB_DATABASE || 'coursedb',
+    ssl: (process.env.DB_SSL === 'true' || process.env.TIDB_HOST) ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
+    waitForConnections: true,
+    connectionLimit: 5
 });
 
-db.connect(err => {
-    if (err) {
-        console.error('MySQL Connection Failed:', err.message);
-        return;
+// Make sure the tables exist before any request touches the database
+let tablesReady;
+app.use((req, res, next) => {
+    if (!tablesReady) {
+        tablesReady = createTables().catch(err => {
+            tablesReady = undefined; // try again on the next request
+            throw err;
+        });
     }
-    console.log('Connected to MySQL database');
+    tablesReady.then(() => next()).catch(err => {
+        console.error('Database not ready:', err.message);
+        res.status(503).json({ error: 'Database not available' });
+    });
 });
 
 // Serve the dashboard (if index.html is your main entry point)
@@ -198,11 +210,6 @@ const createTables = async () => {
     }
     console.log('All tables created successfully');
 };
-
-// Call this function once your DB connection is ready
-createTables().catch(err => {
-    console.error('Failed to create tables:', err);
-});
 
 /* ====================
     1. User

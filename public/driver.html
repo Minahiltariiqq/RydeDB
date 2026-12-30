@@ -91,7 +91,7 @@
     // --- Helper Functions to Reload Dropdowns ---
     async function reloadDriverDropdown() {
       try {
-        const response = await fetch('http://localhost:3000/get_driver_ids');
+        const response = await fetch('/get_driver_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -112,7 +112,7 @@
 
     async function reloadUserDropdownForDriverForm() { // Specific function for this form
       try {
-        const response = await fetch('http://localhost:3000/get_user_ids');
+        const response = await fetch('/get_user_ids');
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -145,7 +145,7 @@
         return;
       }
       try {
-        const response = await fetch(`http://localhost:3000/driver/${id}`);
+        const response = await fetch(`/driver/${id}`);
         if (!response.ok) {
           const errorText = await response.text();
           throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -177,7 +177,7 @@
       formData.set('availability', availabilityValue);
 
       try {
-        const response = await fetch('http://localhost:3000/submit_driver', {
+        const response = await fetch('/submit_driver', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -206,7 +206,7 @@
       formData.set('availability', availabilityValue);
 
       try {
-        const response = await fetch('http://localhost:3000/update_driver', {
+        const response = await fetch('/update_driver', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: formData.toString()
@@ -237,7 +237,7 @@
       }
 
       try {
-        const response = await fetch('http://localhost:3000/delete_driver', {
+        const response = await fetch('/delete_driver', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: `driverID=${encodeURIComponent(driverID)}`
