@@ -172,7 +172,7 @@ label small { display: block; margin-top: 5px; color: var(--soft); font-size: 14
 .toast.on { visibility: visible; }
 
 @media (max-width: 1260px) { .over { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   #auth:not(:empty) { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .pitch { padding: 20px 24px 28px; gap: 22px; }
   .pitch ul { display: none; }
