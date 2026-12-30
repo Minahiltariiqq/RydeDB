@@ -6,7 +6,7 @@ Live: https://rydedb.vercel.app
 
 ## Overview
 
-RydeDB models the core operations of a ride hailing platform — managing users, drivers, passengers, vehicles, rides, payments, promotions, feedback and support requests — through a clean web interface backed by a relational database. The server automatically creates its own database tables on startup so setup only requires an empty MySQL database.
+RydeDB covers the daily work of a ride hailing service: users, drivers, passengers, vehicles, rides, payments, discounts, feedback and support requests. Each account keeps its own private records in a MySQL database. The server creates its tables on startup, so setup only needs an empty database.
 
 ## Features
 
