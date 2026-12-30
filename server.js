@@ -23,6 +23,7 @@ const db = mysql.createPool({
     password: process.env.DB_PASSWORD || process.env.TIDB_PASSWORD || '',
     database: process.env.DB_NAME || process.env.TIDB_DATABASE || 'coursedb',
     ssl: (process.env.DB_SSL === 'true' || process.env.TIDB_HOST) ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined,
+    dateStrings: true, // keep dates exactly as stored, whatever the server time zone
     waitForConnections: true,
     connectionLimit: 5
 });
@@ -38,13 +39,28 @@ app.use((req, res, next) => {
     }
     tablesReady.then(() => next()).catch(err => {
         console.error('Database not ready:', err.message);
-        res.status(503).json({ error: 'Database not available' });
+        res.status(503).json({
+            error: 'Database not available',
+            configured: Boolean(process.env.DB_HOST || process.env.TIDB_HOST)
+        });
     });
 });
 
 // Serve the dashboard (if index.html is your main entry point)
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Everything the interface needs, in one request
+const TABLES = ['user', 'driver', 'passenger', 'vehicle', 'promotion', 'ride', 'ride_history', 'vehicle_maintenance', 'payment', 'support_request', 'feedback'];
+app.get('/api/data', async (req, res) => {
+    try {
+        const lists = await Promise.all(TABLES.map(t => db.promise().query('SELECT * FROM ?? ORDER BY 1', [t])));
+        res.set('Cache-Control', 'no-store').json(Object.fromEntries(TABLES.map((t, i) => [t, lists[i][0]])));
+    } catch (err) {
+        console.error('Could not load data:', err.message);
+        res.status(500).json({ error: 'Could not load data' });
+    }
 });
 
 // Reusable response handler for consistency

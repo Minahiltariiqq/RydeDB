@@ -1,143 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>RydeDB - Admin Home</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: url('https://mrwallpaper.com/images/hd/white-jdm-car-with-pink-sunset-5x87yn2lavwv5l27.jpg') no-repeat center center fixed;
-      background-size: cover;
-      margin: 0;
-      padding: 40px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    h1 {
-      color: #8e44ad;
-      font-size: 36px;
-      margin-bottom: 20px;
-      text-shadow: 0 0 8px rgba(142, 68, 173, 0.7);
-    }
-
-    .dashboard {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      width: 90%;
-      max-width: 1100px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(142, 68, 173, 0.35);
-      padding: 30px 20px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-      color: #4b3b5a;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #8e44ad;
-      box-shadow: 0 12px 40px rgba(142, 68, 173, 0.7);
-      color: #8e44ad;
-    }
-
-    .card i {
-      font-size: 28px;
-      color: #8e44ad;
-      margin-bottom: 12px;
-      transition: color 0.3s ease;
-    }
-
-    .card:hover i {
-      color: #a569bd;
-    }
-
-    .card span {
-      font-size: 16px;
-      font-weight: 600;
-      transition: color 0.3s ease;
-    }
-
-    @media (max-width: 768px) {
-      .dashboard {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .dashboard {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RydeDB</title>
+  <meta name="description" content="Ride hailing management: rides, drivers, passengers, vehicles and payments.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-
-  <h1>RydeDB - Dashboard</h1>
-
-<div class="dashboard">
-  <div class="card" onclick="window.open('user.html', '_blank')">
-    <i class="fas fa-user-shield"></i>
-    <span>User</span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="side">
+    <div class="brand">
+      <img src="/favicon.svg" alt="" width="28" height="28">
+      <span>RydeDB</span>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav id="nav" aria-label="Sections"></nav>
+  </header>
+  <div class="page">
+    <p class="notice" id="notice" hidden></p>
+    <main id="main" tabindex="-1"><p class="loading">Loading records</p></main>
   </div>
-  <div class="card" onclick="window.open('driver.html', '_blank')">
-    <i class="fas fa-id-card"></i>
-    <span>Driver</span>
-  </div>
-  <div class="card" onclick="window.open('passenger.html', '_blank')">
-    <i class="fas fa-user"></i>
-    <span>Passenger</span>
-  </div>
-  <div class="card" onclick="window.open('vehicle.html', '_blank')">
-    <i class="fas fa-car-side"></i>
-    <span>Vehicle</span>
-  </div>
-  <div class="card" onclick="window.open('ride.html', '_blank')">
-    <i class="fas fa-route"></i>
-    <span>Ride</span>
-  </div>
-  <div class="card" onclick="window.open('feedback.html', '_blank')">
-    <i class="fas fa-star-half-alt"></i>
-    <span>Feedback</span>
-  </div>
-  <div class="card" onclick="window.open('vehicle_maintenance.html', '_blank')">
-    <i class="fas fa-tools"></i>
-    <span>Maintenance</span>
-  </div>
-  <div class="card" onclick="window.open('ride_history.html', '_blank')">
-    <i class="fas fa-clock-rotate-left"></i>
-    <span>Ride History</span>
-  </div>
-  <div class="card" onclick="window.open('payment.html', '_blank')">
-    <i class="fas fa-credit-card"></i>
-    <span>Payment</span>
-  </div>
-  <div class="card" onclick="window.open('promotion.html', '_blank')">
-    <i class="fas fa-bullhorn"></i>
-    <span>Discount</span>
-  </div>
-  <div class="card" onclick="window.open('support_request.html', '_blank')">
-    <i class="fas fa-headset"></i>
-    <span>Support Request</span>
-  </div>
-</div>
-
-
+  <dialog class="panel" id="panel" aria-labelledby="panel-title"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/sample-data.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
