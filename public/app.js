@@ -8,7 +8,7 @@ const METHODS = ['Cash', 'Card', 'Mobile wallet'];
 
 const SECTIONS = {
   rides: {
-    table: 'ride', id: 'rideID', one: 'ride', title: 'Rides', snake: true,
+    table: 'ride', id: 'rideID', one: 'ride', title: 'Rides',
     fields: [
       ['pickup_location', 'Pickup', 'text'], ['dropoff_location', 'Drop-off', 'text'],
       ['passengerID', 'Passenger', 'ref', 'passenger'], ['driverID', 'Driver', 'ref', 'driver'], ['vehicleID', 'Vehicle', 'ref', 'vehicle'],
@@ -20,24 +20,24 @@ const SECTIONS = {
       ['Date', r => day(r.booking_date), 'wide'], ['Fare', r => rs(r.price), 'num'], ['Status', r => state(r.status)]]
   },
   history: {
-    table: 'ride_history', id: 'RideHistoryID', one: 'history entry', title: 'Ride history', snake: true,
+    table: 'ride_history', id: 'RideHistoryID', one: 'history entry', title: 'Ride history',
     fields: [['rideID', 'Ride', 'ref', RIDE], ['passengerID', 'Passenger', 'ref', 'passenger'], ['driverID', 'Driver', 'ref', 'driver'], ['journey', 'Journey', 'area']],
     cols: [['Journey', r => r.journey], ['Passenger', r => name('passenger', r.passengerID)], ['Driver', r => name('driver', r.driverID), 'wide'], ['Ride', r => 'Ride ' + r.rideID, 'wide']]
   },
   payments: {
-    table: 'payment', id: 'paymentID', one: 'payment', title: 'Payments', snake: true,
+    table: 'payment', id: 'paymentID', one: 'payment', title: 'Payments',
     fields: [['rideID', 'Ride', 'ref', RIDE], ['amount', 'Amount (Rs)', 'number', { step: '0.01', min: 0 }, H], ['payment_status', 'Status', 'pick', ['Paid', 'Pending', 'Refunded'], H],
       ['payment_method', 'Method', 'pick', METHODS, H], ['payed_at', 'Date and time', 'datetime-local', 0, H]],
     cols: [['Ride', r => name('ride', r.rideID)], ['Method', r => r.payment_method, 'wide'], ['Date', r => day(r.payed_at), 'wide'], ['Amount', r => rs(r.amount), 'num'], ['Status', r => state(r.payment_status)]]
   },
   discounts: {
-    table: 'promotion', id: 'promotionID', one: 'discount', title: 'Discounts', snake: true,
+    table: 'promotion', id: 'promotionID', one: 'discount', title: 'Discounts',
     fields: [['promo_code', 'Code', 'text', 0, H], ['discount_percent', 'Percent off', 'number', { step: '0.01', min: 0, max: 100 }, H],
       ['valid_from', 'Starts', 'date', 0, H], ['valid_to', 'Ends', 'date', 0, H], ['status', 'Status', 'pick', ['Active', 'Paused', 'Expired']], ['description', 'What it is for', 'area']],
     cols: [['Code', r => r.promo_code], ['Percent off', r => +r.discount_percent + '%', 'num'], ['What it is for', r => r.description, 'wide'], ['Ends', r => day(r.valid_to), 'wide'], ['Status', r => state(r.status)]]
   },
   users: {
-    table: 'user', id: 'userID', one: 'user', title: 'Users', addPath: '/add_user',
+    table: 'user', id: 'userID', one: 'user', title: 'Users',
     fields: [['name', 'Full name', 'text'], ['phoneNo', 'Phone number', 'tel', { pattern: '\\d{10,15}', title: '10 to 15 digits, no dashes or spaces' }, 0, '10 to 15 digits, no dashes or spaces'], ['Email', 'Email', 'email']],
     cols: [['Name', r => r.name], ['Phone', r => r.phoneNo], ['Email', r => r.Email, 'wide'], ['Role', r => role(r.userID), 'wide']]
   },
@@ -53,13 +53,13 @@ const SECTIONS = {
     cols: [['Passenger', r => name('user', r.userID)], ['Location', r => r.location], ['Pays by', r => r.payment_preference, 'wide'], ['Rating', r => (+r.passenger_rating).toFixed(1), 'num']]
   },
   vehicles: {
-    table: 'vehicle', id: 'vehicleID', one: 'vehicle', title: 'Vehicles', snake: true,
+    table: 'vehicle', id: 'vehicleID', one: 'vehicle', title: 'Vehicles',
     fields: [['model', 'Model and year', 'text'], ['driverID', 'Driver', 'ref', 'driver'], ['vehicle_type', 'Type', 'pick', ['Hatchback', 'Sedan', 'SUV', 'Van', 'Rickshaw', 'Bike'], H], ['capacity', 'Seats', 'number', { min: 1, step: 1 }, H],
       ['Child_seat', 'Child seat', 'pick', YESNO, H], ['availability', 'Availability', 'pick', AVAIL, H]],
     cols: [['Vehicle', r => r.model], ['Type', r => r.vehicle_type, 'wide'], ['Seats', r => r.capacity, 'num wide'], ['Driver', r => name('driver', r.driverID)], ['Child seat', r => +r.Child_seat ? 'Yes' : 'No', 'wide'], ['Availability', r => avail(r.availability)]]
   },
   maintenance: {
-    table: 'vehicle_maintenance', id: 'vehicle_maintenanceID', one: 'maintenance job', title: 'Maintenance', snake: true, path: 'maintenance', addPath: '/submit_vehicle_maintenance',
+    table: 'vehicle_maintenance', id: 'vehicle_maintenanceID', one: 'maintenance job', title: 'Maintenance',
     fields: [['vehicleID', 'Vehicle', 'ref', 'vehicle'], ['date_of_maintainence', 'Date', 'date', 0, H], ['cost', 'Cost (Rs)', 'number', { step: '0.01', min: 0 }, H], ['description', 'Work done', 'area'], ['records', 'Paperwork', 'area']],
     cols: [['Work done', r => r.description], ['Vehicle', r => name('vehicle', r.vehicleID)], ['Date', r => day(r.date_of_maintainence), 'wide'], ['Paperwork', r => r.records, 'wide'], ['Cost', r => rs(r.cost), 'num']]
   },
@@ -76,9 +76,8 @@ const SECTIONS = {
 };
 const MENU = [['overview'], ['rides', 'history', 'payments', 'discounts'], ['users', 'drivers', 'passengers'], ['vehicles', 'maintenance'], ['support', 'feedback']];
 const byTable = Object.fromEntries(Object.entries(SECTIONS).map(([key, s]) => [s.table, { key, ...s }]));
-const SNAKE = { rideID: 'ride_id', driverID: 'driver_id', passengerID: 'passenger_id', vehicleID: 'vehicle_id', promotionID: 'promotion_id', paymentID: 'payment_id', RideHistoryID: 'ride_history_id', vehicle_maintenanceID: 'maintenance_id', Child_seat: 'child_seat' };
 
-let data = {}, sample = false;
+let data = {}, sample = false, account = null, accounts = true;
 const $ = id => document.getElementById(id);
 
 /* Small helpers */
@@ -100,7 +99,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 function day(v) {
   if (!v) return '';
   const [y, m, d] = String(v).slice(0, 10).split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return h('span', { class: 'nowrap' }, new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
 }
 const find = (table, id) => data[table].find(r => String(r[byTable[table].id]) === String(id));
 function name(table, id) {
@@ -140,20 +139,23 @@ function toast(text) {
 }
 
 /* Data */
-async function load() {
-  const res = await fetch('/api/data');
-  if (res.ok) { data = await res.json(); sample = false; return; }
-  const info = await res.json().catch(() => ({}));
-  if (info.configured === false) { data = structuredClone(window.SAMPLE); sample = true; return; }
-  throw new Error('The database did not answer. Check that it is running, then try again.');
+async function api(method, path, body) {
+  const res = await fetch(path, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body) });
+  const out = await res.json().catch(() => ({}));
+  if (res.ok) return out;
+  const err = new Error(out.error || 'Something went wrong. Try again.');
+  err.status = res.status; err.configured = out.configured;
+  if (res.status === 401 && account) { account = null; showAuth('login', 'You have been logged out. Log in to carry on.'); }
+  throw err;
 }
-async function send(path, body) {
-  const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  if (res.ok) return;
-  if (res.status === 409) throw new Error('Another record already uses this number, email or code. Change it and save again.');
-  throw new Error('This was not saved. Check your connection and the values above, then try again.');
+const says = err => err instanceof TypeError ? 'Could not reach the server. Check your connection and try again.' : err.message;
+async function load() { data = await api('GET', '/api/data'); }
+function openSample() {
+  data = structuredClone(SAMPLE); sample = true; account = null;
+  try { sessionStorage.setItem('sample', '1'); } catch { /* storage is off */ }
+  showApp();
 }
-const outgoing = (s, row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [s.snake && SNAKE[k] || k, v]));
+function leaveSample() { sample = false; try { sessionStorage.removeItem('sample'); } catch { /* storage is off */ } }
 
 /* Everything the database removes along with a record */
 function attached(table, id, seen = new Set()) {
@@ -167,11 +169,11 @@ function attached(table, id, seen = new Set()) {
   return seen;
 }
 async function save(s, row, isNew) {
-  if (!sample) { await send(isNew ? s.addPath || '/submit_' + s.table : '/update_' + (s.path || s.table), outgoing(s, row)); await load(); return; }
+  if (!sample) { await api(isNew ? 'POST' : 'PUT', `/api/records/${s.table}` + (isNew ? '' : '/' + row[s.id]), row); await load(); return; }
   if (isNew) data[s.table].push(row); else Object.assign(find(s.table, row[s.id]), row);
 }
 async function remove(s, id) {
-  if (!sample) { await send('/delete_' + (s.path || s.table), outgoing(s, { [s.id]: id })); await load(); return; }
+  if (!sample) { await api('DELETE', `/api/records/${s.table}/${id}`); await load(); return; }
   const gone = attached(s.table, id).add(s.table + ':' + id);
   for (const t of Object.values(SECTIONS)) data[t.table] = data[t.table].filter(r => !gone.has(t.table + ':' + r[t.id]));
 }
@@ -215,7 +217,7 @@ function openPanel(key, row) {
   const run = async (work, done) => {
     form.querySelectorAll('footer button').forEach(b => { b.disabled = true; });
     try { await work(); box.close(); render(); toast(done); }
-    catch (err) { error.textContent = err instanceof TypeError ? 'Could not reach the server. Check your connection and try again.' : err.message; error.hidden = false; error.scrollIntoView({ block: 'nearest' }); }
+    catch (err) { error.textContent = says(err); error.hidden = false; error.scrollIntoView({ block: 'nearest' }); }
     form.querySelectorAll('footer button').forEach(b => { b.disabled = false; });
   };
   const footer = h('footer');
@@ -282,6 +284,71 @@ function needs(s) {
   const missing = [...new Set(s.fields.filter(f => f[2] === 'ref' && !data[f[3]].length).map(f => byTable[f[3]].title.toLowerCase()))];
   return missing.length ? `Add ${new Intl.ListFormat('en').format(missing)} first. Each ${s.one} is linked to them.` : `Add the first ${s.one} to start the list.`;
 }
+const isEmpty = () => Object.values(data).every(list => !list.length);
+function welcomePage() {
+  const error = h('p', { class: 'error', role: 'alert', hidden: true });
+  const fill = async e => {
+    e.target.disabled = true;
+    try { await api('POST', '/api/sample'); await load(); render(); toast('Sample records added'); }
+    catch (err) { error.textContent = says(err); error.hidden = false; e.target.disabled = false; }
+  };
+  return [h('div', { class: 'head' }, h('div', null, h('h1', null, `Welcome, ${account.name}`), h('p', null, 'Your account is empty. Only you can see what you add here.'))),
+    h('div', { class: 'empty' }, h('h2', null, 'Start with your own records'), h('p', null, 'Add people under Users, then make them drivers or passengers. After that you can add vehicles and rides.'),
+      h('button', { class: 'btn main', type: 'button', onclick: () => openPanel('users') }, 'Add user')),
+    h('div', { class: 'empty', style: 'margin-top:20px' }, h('h2', null, 'Or look around first'), h('p', null, 'Fill the account with made-up rides, drivers and payments. You can edit or delete them.'), error,
+      h('button', { class: 'btn', type: 'button', onclick: fill }, 'Add sample records'))];
+}
+
+/* Account page */
+function smallForm(title, fields, button, work, danger) {
+  const error = h('p', { class: 'error', role: 'alert', hidden: true });
+  const submit = h('button', { class: 'btn' + (danger ? ' danger' : ' main'), type: 'submit' }, button);
+  const form = h('form', { class: 'small', onsubmit: async e => {
+    e.preventDefault(); submit.disabled = true; error.hidden = true;
+    try { await work(Object.fromEntries(new FormData(form)), form); } catch (err) { error.textContent = says(err); error.hidden = false; }
+    submit.disabled = false;
+  } }, h('h2', null, title), fields, error, submit);
+  return form;
+}
+const input = (label, name, type, more, hint) => h('label', null, h('span', null, label), h('input', { name, type, required: true, ...more }), hint && h('small', null, hint));
+function accountPage() {
+  return [h('div', { class: 'head' }, h('div', null, h('h1', null, 'Your account'), h('p', null, account.email))),
+    smallForm('Name', [input('Full name', 'name', 'text', { value: account.name, maxlength: 100, autocomplete: 'name' })], 'Save name', async v => { account = (await api('PUT', '/api/account', v)).account; render(); toast('Name saved'); }),
+    smallForm('Password', [input('Current password', 'password', 'password', { autocomplete: 'current-password' }), input('New password', 'newPassword', 'password', { minlength: 8, autocomplete: 'new-password' }, 'At least 8 characters. Your other devices will be logged out.')], 'Change password', async (v, form) => { await api('PUT', '/api/account/password', v); form.reset(); toast('Password changed'); }),
+    smallForm('Delete account', [h('p', { class: 'muted' }, 'This deletes your account and every record in it. It cannot be undone.'), input('Current password', 'password', 'password', { autocomplete: 'current-password' })], 'Delete account', async v => { await api('DELETE', '/api/account', v); account = null; showAuth('signup', 'Your account and its records were deleted.'); }, true)];
+}
+
+/* Log in and sign up */
+function showAuth(kind, message) {
+  if ($('panel').open) $('panel').close();
+  leaveSample(); data = {};
+  const signup = kind === 'signup';
+  document.body.className = 'out';
+  document.title = (signup ? 'Create account' : 'Log in') + ' | RydeDB';
+  if (location.hash !== '#' + kind) history.replaceState(null, '', '#' + kind);
+  const form = smallForm(signup ? 'Create your account' : 'Log in', [
+    message && h('p', { class: 'info', role: 'status' }, message),
+    signup && input('Full name', 'name', 'text', { autocomplete: 'name', maxlength: 100 }),
+    input('Email', 'email', 'email', { autocomplete: 'email', maxlength: 190 }),
+    input('Password', 'password', 'password', { autocomplete: signup ? 'new-password' : 'current-password', ...(signup ? { minlength: 8 } : {}) }, signup && 'At least 8 characters')],
+  signup ? 'Create account' : 'Log in', async v => {
+    account = (await api('POST', signup ? '/api/signup' : '/api/login', v)).account;
+    await load(); history.replaceState(null, '', '#overview'); showApp();
+  });
+  form.append(h('p', null, signup ? 'Already have an account? ' : 'New to RydeDB? ', h('a', { href: signup ? '#login' : '#signup' }, signup ? 'Log in' : 'Create an account')),
+    h('p', { class: 'aside' }, 'Not ready to sign up? ', h('button', { class: 'link', type: 'button', onclick: () => { history.replaceState(null, '', '#overview'); openSample(); } }, 'Look around with sample data')));
+  const old = data; data = SAMPLE;
+  const lines = SAMPLE.ride.filter(r => [7, 9, 3].includes(r.rideID)).map(r => h('li', null, routeLine(r)));
+  data = old;
+  $('auth').replaceChildren(h('div', { class: 'pitch' }, h('div', { class: 'mark' }, h('img', { src: '/favicon.svg', alt: '', width: 28, height: 28 }), 'RydeDB'),
+    h('div', null, h('p', { class: 'big' }, 'Run every ride from pickup to payment'), h('p', null, 'Drivers, passengers, vehicles and fares, kept together in your own private account.')), h('ul', { 'aria-hidden': 'true' }, lines)), h('main', null, form));
+  form.querySelector('input').focus();
+}
+function showApp() { document.body.className = ''; $('auth').replaceChildren(); render(); }
+async function logOut() {
+  try { await api('POST', '/api/logout'); account = null; showAuth('login', 'You are logged out.'); } catch (err) { toast(says(err)); }
+}
+
 function overviewPage() {
   const rides = data.ride, is = p => rides.filter(r => phase(r.status) === p).length;
   const sum = re => data.payment.filter(p => re.test(p.payment_status)).reduce((t, p) => t + +p.amount, 0);
@@ -302,28 +369,45 @@ function overviewPage() {
       h('section', null, h('div', { class: 'sec' }, h('h2', null, 'Rides'), h('a', { href: '#rides' }, 'See all rides')),
         board.length ? h('ul', { class: 'board' }, board.map(r => h('li', null, h('button', { type: 'button', onclick: () => openPanel('rides', r) },
           h('span', { class: 'route-wrap route' }, routeLine(r), h('span', { class: 'who' }, `${name('passenger', r.passengerID)} with ${name('driver', r.driverID)}`)),
-          h('span', { class: 'fare' }, rs(r.price), h('small', null, r.proximity + ' km')), state(r.status)))))
+          h('span', { class: 'fare' }, rs(r.price), h('small', null, +r.proximity + ' km')), state(r.status)))))
           : h('p', { class: 'muted', style: 'padding:14px 0' }, needs(SECTIONS.rides))),
       h('div', null,
         h('section', null, h('div', { class: 'sec' }, h('h2', null, 'Needs attention')), h('ul', { class: 'plain' }, attention.length ? attention.map(a => item(...a)) : h('li', { class: 'none' }, 'Nothing is waiting on you.'))),
         h('section', null, h('div', { class: 'sec' }, h('h2', null, 'Drivers available'), h('a', { href: '#drivers' }, 'See all drivers')), h('ul', { class: 'plain' }, free.length ? free.slice(0, 5).map(d => item('drivers', d, name('user', d.userID), d.Current_Location)) : h('li', { class: 'none' }, 'No drivers are available.')))))];
 }
 function render() {
-  const key = SECTIONS[location.hash.slice(1)] ? location.hash.slice(1) : 'overview';
+  const want = location.hash.slice(1);
+  const key = SECTIONS[want] || (want === 'account' && account) ? want : 'overview';
   $('nav').replaceChildren(...MENU.map(g => h('ul', null, g.map(k => h('li', null, h('a', { href: '#' + k, 'aria-current': k === key ? 'page' : null }, k === 'overview' ? 'Overview' : SECTIONS[k].title, k !== 'overview' && h('span', null, String(data[SECTIONS[k].table].length))))))));
+  $('nav').append(h('ul', { class: 'me' }, account
+    ? [h('li', null, h('a', { href: '#account', 'aria-current': key === 'account' ? 'page' : null }, account.name)), h('li', null, h('button', { type: 'button', onclick: logOut }, 'Log out'))]
+    : accounts ? [h('li', null, h('a', { href: '#login' }, 'Log in')), h('li', null, h('a', { href: '#signup' }, 'Create account'))] : []));
   $('nav').classList.remove('on'); $('menu').setAttribute('aria-expanded', 'false');
   $('notice').hidden = !sample;
-  $('notice').textContent = 'You are looking at sample data. Changes you make stay in this tab and are gone when you reload.';
-  $('main').replaceChildren(...(key === 'overview' ? overviewPage() : sectionPage(key)));
-  document.title = (key === 'overview' ? 'Overview' : SECTIONS[key].title) + ' | RydeDB';
+  $('notice').replaceChildren('You are looking at sample data. Changes you make stay in this tab and are gone when you reload. ', ...(accounts ? [h('a', { href: '#signup' }, 'Create an account'), ' to keep your own.'] : []));
+  $('main').replaceChildren(...(key === 'account' ? accountPage() : key !== 'overview' ? sectionPage(key) : account && isEmpty() ? welcomePage() : overviewPage()));
+  document.title = (key === 'overview' ? 'Overview' : key === 'account' ? 'Your account' : SECTIONS[key].title) + ' | RydeDB';
 }
 async function start() {
-  try { await load(); render(); }
-  catch (err) {
-    $('main').replaceChildren(h('div', { class: 'empty' }, h('h1', null, 'Records could not be loaded'),
-      h('p', null, err instanceof TypeError ? 'The server could not be reached. Check your connection.' : err.message), h('button', { class: 'btn main', type: 'button', onclick: start }, 'Try again')));
+  let wasSample = false;
+  try { wasSample = sessionStorage.getItem('sample') === '1'; } catch { /* storage is off */ }
+  const want = location.hash.slice(1);
+  try {
+    account = (await api('GET', '/api/session')).account;
+    if (account) { leaveSample(); await load(); showApp(); }
+    else if (wasSample && want !== 'login' && want !== 'signup') openSample();
+    else showAuth(want === 'signup' ? 'signup' : 'login');
+  } catch (err) {
+    if (err.configured === false) { accounts = false; openSample(); return; }
+    if (err.status === 401) return;
+    document.body.className = '';
+    $('main').replaceChildren(h('div', { class: 'empty' }, h('h1', null, 'Records could not be loaded'), h('p', null, says(err)), h('button', { class: 'btn main', type: 'button', onclick: start }, 'Try again')));
   }
 }
 $('menu').addEventListener('click', () => { const on = $('nav').classList.toggle('on'); $('menu').setAttribute('aria-expanded', String(on)); });
-window.addEventListener('hashchange', () => { if (data.ride) { render(); window.scrollTo(0, 0); } });
+window.addEventListener('hashchange', () => {
+  const want = location.hash.slice(1);
+  if (accounts && !account && (want === 'login' || want === 'signup')) { showAuth(want); return; }
+  if (data.ride) { render(); window.scrollTo(0, 0); } else if (!account) showAuth('login');
+});
 start();

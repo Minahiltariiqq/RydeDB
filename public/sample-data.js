@@ -1,5 +1,5 @@
-// Made-up records, shown only when no database is connected.
-window.SAMPLE = (() => {
+// Made-up records for the sample view, and for filling a new account.
+const SAMPLE = (() => {
   const rows = (cols, list) => list.map(r => Object.fromEntries(cols.split(' ').map((c, i) => [c, r[i]])));
   return {
     user: rows('userID name phoneNo Email', [
@@ -52,3 +52,4 @@ window.SAMPLE = (() => {
       [3, 2, 1, 2, 'Resolved', 'Needed a receipt for the ride', '2026-12-28']])
   };
 })();
+if (typeof module !== 'undefined') module.exports = SAMPLE;
