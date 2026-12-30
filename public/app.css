@@ -74,8 +74,10 @@ tr:hover .open { text-decoration: underline; }
 
 .state { white-space: nowrap; font-weight: 600; }
 .state::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border: 2px solid currentColor; border-radius: 50%; }
-.good { color: var(--sign); } .good::before { background: currentColor; }
-.wait { color: var(--ink); }
+.good { color: #1a7038; } .good::before { background: currentColor; }
+.busy { color: #8a5a00; } .busy::before { border-color: #e0a100; background: #e0a100; }
+.new { color: #1d57a8; }
+.wait { color: var(--soft); }
 .bad { color: var(--red); } .bad::before { border-radius: 0; background: currentColor; }
 
 /* Route line: length follows distance, stroke follows ride status */

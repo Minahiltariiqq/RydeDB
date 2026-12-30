@@ -119,7 +119,9 @@ function role(userID) {
 const kind = s => {
   s = String(s).toLowerCase();
   if (/cancel|expired|refund|unavail/.test(s)) return 'bad';
-  return /complete|paid|active|resolved|^available/.test(s) && !/unpaid|inactive/.test(s) ? 'good' : 'wait';
+  if (/under|progress|ongoing|pending|unpaid/.test(s)) return 'busy';
+  if (/complete|paid|resolved|^active|^available/.test(s)) return 'good';
+  return /request|open/.test(s) ? 'new' : 'wait';
 };
 const state = s => h('span', { class: 'state ' + kind(s) }, String(s));
 const avail = v => state(+v ? 'Available' : 'Unavailable');
